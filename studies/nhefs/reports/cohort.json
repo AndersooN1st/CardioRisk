@@ -1,0 +1,34 @@
+{
+  "people": 14407,
+  "excluded": {
+    "age_or_date": 31,
+    "death_date": 8,
+    "first_interview": 2901,
+    "short_followup": 118
+  },
+  "included": 11349,
+  "facility_records": 48807,
+  "hospital_abstracts": 34127,
+  "no_abstract": 12565,
+  "incomplete_history": 5007,
+  "stroke_without_436": 93,
+  "all_labs": 7826,
+  "duplicate_vectors": 0,
+  "dev": 8511,
+  "test": 2838,
+  "both": 20,
+  "mi": {
+    "primary": "LR-0.1",
+    "best_cv": "Forest",
+    "development_events": 233,
+    "test_events": 78,
+    "competing_deaths": 1437
+  },
+  "stroke": {
+    "primary": "LR-1",
+    "best_cv": "Chol",
+    "development_events": 170,
+    "test_events": 56,
+    "competing_deaths": 1451
+  }
+}

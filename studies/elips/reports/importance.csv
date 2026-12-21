@@ -1,0 +1,17 @@
+endpoint,feature,mean_abs_shap
+mi,age,0.001917531672
+mi,male,0.001005920783
+mi,systolic,0.001133180628
+mi,diabetes,0.006384446231
+mi,prior_mi,0.006328004063
+mi,prior_stroke,0.003901215488
+mi,cholesterol,0.001601450895
+mi,glucose,0.003027526093
+stroke,age,0.3326125769
+stroke,male,0.07898857545
+stroke,systolic,0.03398381333
+stroke,diabetes,0.3180154711
+stroke,prior_mi,0.2252567242
+stroke,prior_stroke,0.03673148375
+stroke,cholesterol,0.1237715162
+stroke,glucose,0.04042467823

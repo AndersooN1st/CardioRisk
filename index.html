@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardioRisk · Анализы крови и прогноз</title>
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body data-study="nhefs">
+<svg aria-hidden="true" class="icons">
+  <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></symbol>
+  <symbol id="printIcon" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
+  <symbol id="userIcon" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></symbol>
+  <symbol id="chartIcon" viewBox="0 0 24 24"><path d="M4 4v16h17M9 15v-4m5 4V5m5 10V8"/></symbol>
+  <symbol id="pulseIcon" viewBox="0 0 24 24"><path d="M2 12h5l4-9 4 18 3-9h4"/></symbol>
+  <symbol id="labIcon" viewBox="0 0 24 24"><path d="M8 3h8m-7 0v8l-5 8q-1 2 2 2h12q3 0 2-2l-5-8V3M7 15h10"/></symbol>
+  <symbol id="infoIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+  <symbol id="compareIcon" viewBox="0 0 24 24"><path d="M8 4 4 8l4 4M4 8h14m-2 4 4 4-4 4m4-4H6"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path fill="#fa857b" d="M20 36C-14 14 9-5 20 9 31-5 54 14 20 36Z"/><path d="M3 19h9l3-6 5 13 4-9 3 2h10" stroke="#142c40" stroke-linejoin="round" fill="none" stroke-width="2.4"/></svg>CardioRisk<span id="printTitle"></span></div>
+
+  <nav aria-label="Выбор исследования">
+    <button id="nhefs" aria-pressed="true"><svg aria-hidden="true"><use href="#pulseIcon"/></svg><span><b>NHEFS</b> <small>Основное исследование</small></span></button>
+    <button id="elips" aria-pressed="false"><svg aria-hidden="true"><use href="#labIcon"/></svg><span><b>ELIPS</b> <small>Эксперимент с глюкозой</small></span></button>
+  </nav>
+  <button id="print" aria-label="Печать или сохранение в PDF"><svg><use href="#printIcon"/></svg><span>Печать / PDF</span></button>
+</div></header>
+<div class="subnav"><div class="wrap sections" role="group" aria-label="Разделы проекта">
+  <button id="demoTab" aria-pressed="true" aria-controls="demo">Расчёт</button>
+  <button id="studyTab" aria-pressed="false" aria-controls="study">Результаты</button>
+  <button id="aboutTab" aria-pressed="false" aria-controls="about">О проекте</button>
+  <span id="scope"></span>
+</div></div>
+<main class="wrap">
+<noscript>Для расчёта включите JavaScript в браузере.</noscript>
+<section id="demo">
+  <div class="head">
+    <div><h1 id="pageTitle"></h1><p id="subtitle"></p></div>
+    <div class="presets"><label for="preset">Профиль</label><select id="preset"></select></div>
+  </div>
+  <div class="layout">
+    <div id="compact" hidden aria-hidden="true"></div>
+    <form class="panel" id="profile" autocomplete="off" novalidate>
+      <div class="heading"><h2 id="formTitle"></h2><button class="link" type="reset"><svg><use href="#resetIcon"/></svg>Сбросить</button></div>
+      <div id="fields"></div>
+      <p class="note" id="formNote"></p>
+    </form>
+    <div class="results">
+      <div id="error" class="panel" role="alert" hidden></div>
+      <div id="output">
+        <div class="panel estimates">
+          <div id="caution" class="caution" hidden>
+            <b>Только для изучения модели.</b> В тесте 34 инфаркта и 8 инсультов. Для инсульта ROC-AUC равна 0,511. Эти цифры не подходят для оценки риска у пациента.
+          </div>
+          <div id="cards" class="cards" aria-live="polite"></div>
+          <div class="action">
+            <button class="solid" id="pin"><svg><use href="#compareIcon"/></svg><span>Зафиксировать для сравнения</span></button>
+            <div id="hint"><p></p><button id="sample" class="link"></button></div>
+          </div>
+          <div id="difference" hidden><div id="diffList"></div><button id="restore" class="link">Вернуть исходные значения</button></div>
+        </div>
+        <div id="paradox" class="panel caseNote" hidden>
+          <h2>Инсульт в анамнезе</h2>
+          <p>В обучающей группе у 30 человек с инсультом в анамнезе не зарегистрировали ни одного следующего инсульта. Модель присвоила признаку отрицательный коэффициент. <b>Это не доказывает защитного эффекта.</b></p>
+          <button class="link" id="priorExample">Показать на профиле А</button>
+        </div>
+        <div class="panel factors">
+          <div class="heading"><h2 id="factorTitle">Вклад признаков</h2>
+            <div class="tabs" role="group" aria-label="Исход для разбора"><button id="mi" aria-pressed="true">Инфаркт</button><button id="stroke" aria-pressed="false">Инсульт</button></div>
+          </div>
+          <p id="context" class="note"></p>
+          <div class="bar scale"><span>Показатель</span><div><span>← Снижение</span><span>Рост →</span></div><span>Вклад</span></div>
+          <div id="bars"></div>
+          <div class="barFoot">
+            <button class="link" id="more" aria-controls="bars" aria-expanded="false">Все признаки</button>
+            <details><summary>Как читать график</summary>
+              <p>Каждая полоса показывает вклад в логарифм шансов. Ноль по центру. В обычном режиме вклады SHAP отсчитываются от среднего значения признака при обучении. В сравнении показана разница вкладов двух профилей. Шкала подстраивается под самый большой вклад по модулю. Складывать вклады как проценты нельзя.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+      <aside><svg aria-hidden="true"><use href="#infoIcon"/></svg><div>
+        <b>Учебная модель.</b> <span id="warning"></span> Оценки нельзя складывать или использовать для диагностики и выбора лечения. При подозрении на инфаркт или инсульт срочно вызовите экстренную помощь.
+      </div></aside>
+    </div>
+  </div>
+</section>
+
+<section id="study" hidden></section>
+<section id="about" hidden>
+  <div class="head"><div><h1>Что добавляют анализы крови к прогнозу?</h1>
+    <p>Сравнивайте log loss внутри каждого исследования. Чем меньше значение, тем точнее прогноз по этой метрике.</p></div></div>
+  <div class="overview">
+    <article class="paper panel">
+      <div class="tag"><svg aria-hidden="true"><use href="#pulseIcon"/></svg>NHEFS · Основное исследование</div>
+      <h2>От осмотра до госпитализации</h2>
+      <p>11 349 участников из США в возрасте 25–74 лет. Проверяем, попадёт ли человек в больницу с основным кодом инфаркта или инсульта в течение десяти лет.</p>
+      <table aria-label="Ошибка прогноза в NHEFS"><thead><tr><th>Log loss</th><th>Осмотр</th><th>+ 3 анализа</th></tr></thead><tbody id="nhefsLoss"></tbody></table>
+      <p>Для кода инфаркта почти всё улучшение дал холестерин. Дополнительная польза альбумина и гемоглобина остаётся под вопросом. Для кода инсульта улучшение не подтверждено.</p>
+      <button class="link" data-results="nhefs">Посмотреть результаты NHEFS →</button>
+    </article>
+    <article class="paper panel">
+      <div class="tag"><svg aria-hidden="true"><use href="#labIcon"/></svg>ELIPS · Дополнительный эксперимент</div>
+      <h2>Глюкоза натощак после ОКС</h2>
+      <p>2 439 пациентов из четырёх больниц Швейцарии. После острого коронарного синдрома учитываем события со следующего дня после выписки до 365-го дня исследования.</p>
+      <table aria-label="Ошибка прогноза в ELIPS"><thead><tr><th>Log loss</th><th>Без глюкозы</th><th>+ Глюкоза</th></tr></thead><tbody id="elipsLoss"></tbody></table>
+      <p>К возрасту, полу, давлению, анамнезу и холестерину добавили глюкозу натощак. На более поздней группе убедительного выигрыша нет. В тесте всего восемь инсультов.</p>
+      <button class="link" data-results="elips">Открыть эксперимент ELIPS →</button>
+    </article>
+  </div>
+  <div class="paper panel">
+    <h2>Зачем нужны четыре модели</h2>
+    <p>В каждой группе инфаркт и инсульт могут случиться у одного человека, поэтому для каждого события обучена отдельная модель. Их вероятности нельзя складывать. Различия между группами не позволяют сравнивать проценты напрямую или проверять одну модель на другой группе.</p>
+    <p>Чтобы оценить пользу анализа, сравниваем ошибку с ним и без него на одних и тех же людях при одинаковой регуляризации. Для NHEFS они показаны в «Результатах», для ELIPS — в «Эксперименте».</p>
+    <p class="finding">Вкладки «Расчёт» и «Разбор модели» показывают реакцию модели на изменение одного признака у вымышленного человека. По нему нельзя судить об эффекте лечения. Для диагностики и прогноза у реальных пациентов проект не предназначен.</p>
+  </div>
+</section>
+<footer><span id="credit"></span><span>Расчёт в браузере без отправки данных</span>
+<a id="license" href="web/fonts/OFL.txt" download="Golos-OFL.txt">Golos Text · OFL</a></footer>
+</main>
+<template id="nhefsReport">
+  <div class="head"><div><h1>Что добавили анализы крови</h1>
+    <p>NHANES I и NHEFS &nbsp;·&nbsp; США &nbsp;·&nbsp; 25–74 года на момент осмотра</p></div>
+    <button id="back" class="link">← Вернуться к расчёту</button>
+  </div>
+  <ol class="flow panel">
+    <li><b>14 407</b>Исходная когорта</li><li><b>11 349</b>После отбора</li>
+    <li><b>8 511</b>Обучение и валидация</li><li><b>2 838</b>Отложенный тест</li>
+  </ol>
+  <div class="paper panel">
+    <h2>Как меняется ошибка прогноза</h2>
+    <p>Участники теста и настройки регрессии одинаковы. Меняется только состав признаков. Слева от нуля прогноз по метрике log loss улучшился. Отрезок показывает 95%-й интервал разности.</p>
+    <div id="intervals"></div>
+    <p class="finding"><b>Инфаркт.</b> Почти всё улучшение дал общий холестерин. Дополнительная польза альбумина и гемоглобина остаётся неопределённой. <b>Инсульт.</b> Во всех трёх сравнениях интервал включает ноль.</p>
+    <details><summary>Значения log loss и метод сравнения</summary>
+      <table><thead><tr><th>Входные данные</th><th>Инфаркт</th><th>Инсульт</th></tr></thead>
+      <tbody id="lossTable"></tbody></table>
+      <p>Осмотр включает возраст, пол, два показателя давления, пульс и ИМТ. Панель состоит из общего холестерина, альбумина и гемоглобина. Логистическая регрессия с C = 0,1. Чем ниже log loss, тем лучше. Интервалы получены на 2 000 парных бутстреп-выборках с фиксированным числом событий, без переобучения. Они не учитывают повторный выбор модели, дизайн обследования и множественные сравнения.</p>
+    </details>
+  </div>
+  <article class="panel labPanel modelAudit extra" id="extra">
+    <div class="kicker">NHEFS · Дополнительный анализ после просмотра теста</div>
+    <div class="heading"><h2>Что даёт каждый следующий анализ?</h2>
+      <div class="tabs" role="group" aria-label="Исход для дополнительного анализа">
+        <button id="extraMi" aria-pressed="true">Инфаркт</button>
+        <button id="extraStroke" aria-pressed="false">Инсульт</button>
+      </div>
+    </div>
+    <div id="extraResult" aria-live="polite"></div>
+  </article>
+  <div class="paper panel">
+    <h2>Проверка моделей из калькулятора</h2>
+    <p>На этапе разработки сравнили 12 вариантов для каждого исхода на пяти разбиениях. Для демо заранее выбрали полную логистическую регрессию. По итогам валидации C равен 0,1 для инфаркта и 1 для инсульта. Лидерами среди всех кандидатов были случайный лес и регрессия с холестерином соответственно.</p>
+    <div class="tabs" role="group" aria-label="Вид отчёта">
+      <button id="calTab" aria-pressed="true" aria-controls="cal">Калибровка</button>
+      <button id="errTab" aria-pressed="false" aria-controls="err">Ошибки</button>
+    </div>
+    <section id="cal">
+      <p>ROC-AUC составила 0,797 и 0,817. Она измеряет качество ранжирования. Чтобы проверить сами проценты, разделили тест по величине прогноза на три равные группы. Чем ближе точки к диагонали, тем ближе средний прогноз к доле событий.</p>
+      <img src="studies/nhefs/reports/calibration.png" alt="В верхней трети теста прогноз по инфаркту 6,03%, наблюдалось 6,45%. По инсульту прогноз 5,12%, наблюдалось 4,97%.">
+    </section>
+    <section id="err" hidden>
+      <p>При пороге на уровне 80-го процентиля прогнозов кросс-валидации модели нашли 48 из 78 случаев с кодом инфаркта и 39 из 56 с кодом инсульта. У большинства людей выше порога записи о соответствующем событии нет. Порог выбран только для разбора ошибок.</p>
+      <img src="studies/nhefs/reports/confusion.png" alt="Пропущены 30 случаев с кодом инфаркта и 17 с кодом инсульта. Ложных срабатываний 537 и 565.">
+    </section>
+  </div>
+  <div class="paper panel"><h2>Границы исследования</h2>
+    <p>Измерения взяты на исходном осмотре 1971–1975 годов. Данные дальнейших интервью использованы для отбора и проверки сроков наблюдения. Основные коды выписок по ICD-9-CM — 410 для инфаркта и 430, 431, 434, 436 для инсульта с уточнениями по пятому знаку. Возможны повторные эпизоды. Смерть до события препятствует его наступлению.</p>
+    <p>У 5 007 участников хотя бы одна выписка отсутствует за всё время наблюдения, в том числе за пределами 10 лет. Отсутствие записи не исключает заболевания. Результаты не проверялись на современной независимой выборке.</p>
+    <p>Первичные данные предоставил National Center for Health Statistics. NCHS не отвечает за выводы проекта.</p>
+  </div>
+</template>
+<template id="elipsReport">
+  <div class="head"><div>
+    <h1>Улучшает ли глюкоза натощак прогноз?</h1>
+    <p>Участники после острого коронарного синдрома. События со следующего дня после выписки до 365-го дня исследования.</p>
+  </div></div>
+  <div class="studyGrid">
+    <article class="panel labPanel primaryResult">
+      <div class="kicker">Основное сравнение · ELIPS</div>
+      <h2>Ошибка с глюкозой и без неё</h2>
+      <p>К модели с холестерином добавили глюкозу. Обе регрессии проверили на 1 254 участниках при C = 0,01. Чем ниже log loss, тем лучше.</p>
+      <div class="contrastScale" aria-hidden="true"><span>Разность log loss</span><span>← Лучше с глюкозой</span><span>Хуже →</span></div>
+      <div id="primaryPairs"></div>
+      <div class="conclusion">
+        <strong>Убедительного улучшения не обнаружено</strong>
+        <p>Оба интервала включают ноль. Данные допускают как небольшое улучшение, так и ухудшение прогноза.</p>
+      </div>
+    </article>
+    <article class="panel labPanel sampleSize">
+      <div class="kicker">Четыре клиники Швейцарии</div>
+      <h2>Сколько было событий</h2>
+      <p>Из 2 498 участников отобрали 2 439. Каждая точка обозначает один зарегистрированный случай.</p>
+      <div id="phaseDots"></div>
+      <div class="foldInfo"><b>Всего 8 инсультов в тесте</b><p>На этапе разработки в каждой из пяти проверочных частей было лишь 2–3 инсульта.</p></div>
+    </article>
+  </div>
+  <details class="panel paper method">
+    <summary>Как считали разность и 95%-е доверительные интервалы</summary>
+    <p>Из ошибки модели с глюкозой вычли ошибку модели без неё. Базовые входы — возраст, пол, верхнее давление, диабет, инфаркт и инсульт в анамнезе. В обеих сравниваемых регрессиях уже есть общий холестерин. Шкала показывает изменение log loss, без перевода в проценты.</p>
+    <table><thead><tr><th>Входные данные</th><th>Инфаркт</th><th>Инсульт</th></tr></thead><tbody id="lossTable"></tbody></table>
+    <p>В каждой из 2 000 парных бутстреп-выборок использованы одни и те же участники для обеих моделей. Число событий сохранялось. Интервалы не учитывают повторный выбор моделей, особенности клиник и множественные сравнения.</p>
+    <div id="intervals"></div>
+  </details>
+  <div class="studyGrid diagnostics">
+    <article class="panel labPanel">
+      <div class="kicker">Пропуски и сроки наблюдения</div>
+      <h2>У кого измерена глюкоза</h2>
+      <p>Случайные измерения и значения без подтверждения «натощак» считаются пропущенными. Для заполнения использована медиана обучения.</p>
+      <div id="availability"></div>
+      <label class="groupChoice" for="subset">Проверить разность log loss в подгруппе</label>
+      <select id="subset">
+        <option value="fasting">Есть глюкоза натощак</option>
+        <option value="both_labs">Есть глюкоза натощак и холестерин</option>
+        <option value="all_features">Измерены все восемь признаков</option>
+        <option value="day330">Наблюдение до дня 330 или смерть</option>
+        <option value="complete365">Наблюдение до дня 365 или смерть</option>
+      </select>
+      <div id="subsetResult" aria-live="polite"></div>
+    </article>
+    <article class="panel labPanel">
+      <div class="kicker">Дополнительная проверка</div>
+      <h2>Влияет ли регуляризация?</h2>
+      <p>Сравниваем модели при одинаковом C внутри каждой пары. Чем меньше C, тем сильнее регуляризация.</p>
+      <table class="numbers" aria-label="Изменение log loss при добавлении глюкозы">
+        <thead><tr><th>C</th><th>Δ Инфаркт</th><th>Δ Инсульт</th></tr></thead>
+        <tbody id="pairsByC"></tbody>
+      </table>
+      <p>В основном сравнении выбрали C = 0,01. Остальные две пары проверили после просмотра теста. Направление разности сохранилось для обоих исходов.</p>
+      <p class="finePrint">Все три строки относятся к одной тестовой группе. Независимой проверки на новых данных пока нет.</p>
+    </article>
+  </div>
+  <article class="panel labPanel modelAudit extra">
+    <div class="kicker">ELIPS · После просмотра теста</div>
+    <h2>Зависит ли результат от состава больниц?</h2>
+    <div id="siteResults" class="extraGrid"></div>
+  </article>
+  <article class="panel labPanel modelAudit extra" id="extra">
+    <div class="kicker">ELIPS · Дополнительный анализ после просмотра теста</div>
+    <div class="heading"><h2>Важен сам анализ или его значение?</h2>
+      <div class="tabs" role="group" aria-label="Исход для дополнительного анализа">
+        <button id="extraMi" aria-pressed="true">Инфаркт</button>
+        <button id="extraStroke" aria-pressed="false">Инсульт</button>
+      </div>
+    </div>
+    <div id="extraResult" aria-live="polite"></div>
+  </article>
+  <article class="panel labPanel modelAudit">
+    <div class="kicker">Проверка полных регрессий</div>
+    <div class="heading"><h2>Что изменилось на поздней фазе</h2>
+      <div class="tabs" role="group" aria-label="Исход для оценки моделей">
+        <button id="auditMi" aria-pressed="false">Инфаркт</button>
+        <button id="auditStroke" aria-pressed="true">Инсульт</button>
+      </div>
+    </div>
+    <p>Здесь C выбрано по среднему log loss на пяти разбиениях среди полных регрессий. В основном сравнении обе регрессии используют один и тот же C.</p>
+    <div id="auditResult" aria-live="polite"></div>
+    <div class="casePrompt">
+      <div><h3>Почему модель может ошибиться со знаком?</h3>
+      <p>В ранней фазе у 30 участников с инсультом в анамнезе не зарегистрировали ни одного следующего инсульта. Посмотрите, как это отразилось на коэффициенте.</p></div>
+      <button id="back" class="solid">Показать на профиле А →</button>
+    </div>
+  </article>
+  <div class="paper panel">
+    <h2>Калибровка и ошибки на тесте</h2>
+    <p>Для каждого исхода пациентов ранжировали отдельно. В каждой трети 418 человек. Выбранные полные модели используют C = 0,001 для инфаркта и C = 0,1 для инсульта.</p>
+    <div class="tabs" role="group" aria-label="Вид отчёта">
+      <button id="calTab" aria-pressed="true" aria-controls="cal">Калибровка</button>
+      <button id="errTab" aria-pressed="false" aria-controls="err">Ошибки</button>
+    </div>
+    <section id="cal">
+      <p>Разделили тест на три равные группы по прогнозу. Ромб показывает среднюю оценку, круг — долю событий. В верхней трети модель занизила частоту инфарктов и завысила частоту инсультов.</p>
+      <img src="studies/elips/reports/calibration.png" alt="В верхней трети прогноз по инфаркту 2,67%, наблюдалось 4,31%. По инсульту прогноз 1,60%, наблюдалось 0,72%.">
+    </section>
+    <section id="err" hidden>
+      <p>Для разбора ошибок взяли порог на уровне 80-го процентиля прогнозов кросс-валидации. Модели выделили 11 из 34 случаев инфаркта и 3 из 8 случаев инсульта. Большинство срабатываний ложные. Порог не имеет клинического обоснования.</p>
+      <img src="studies/elips/reports/confusion.png" alt="Пропущены 23 инфаркта и 5 инсультов, ложных срабатываний 209 и 200.">
+    </section>
+  </div>
+  <div class="paper panel"><h2>Почему важна дата выписки</h2>
+    <p>К моменту выписки часть событий из годовой статистики уже произошла. Исключили такие записи, наблюдения без последующего контакта и противоречивые даты. Конец окна — 365-й день исследования. Время от выписки до этой даты индивидуально.</p>
+    <p>Проверяется запись о событии в доступном наблюдении. Смерть конкурирует с изучаемыми исходами. У 355 из 1 254 участников теста контакт закончился до дня 365 без зафиксированной смерти. Из них 353 наблюдались как минимум до дня 330. Отсутствие записи не исключает более позднее событие. Между фазами изменились и время, и программа вторичной профилактики. Перенос результатов на другие клиники и здоровых людей не проверялся.</p>
+    <p>Источник — Carballo и соавторы, PLOS ONE, 2019. Набор данных S2, DOI 10.1371/journal.pone.0211464.s004. Расчёты выполнены в рамках учебного проекта.</p>
+  </div>
+</template>
+<script src="web/studies.js"></script>
+<script src="web/anatomy.js"></script>
+<script src="web/experiment.js"></script>
+<script src="web/app.js"></script>
+</body></html>

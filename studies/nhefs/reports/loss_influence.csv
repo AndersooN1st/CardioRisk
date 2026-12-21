@@ -1,0 +1,3 @@
+baseline,extended,n,events,delta,min_delta,max_delta,improved,endpoint
+Exam,LR-0.1,2838,78,-0.003289440121,-0.003498176515,-0.002902327634,78,mi
+Exam,LR-0.1,2838,56,1.129662849e-05,-0.0001211722925,0.0001841419381,31,stroke

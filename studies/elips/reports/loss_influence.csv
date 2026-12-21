@@ -1,0 +1,3 @@
+endpoint,baseline,extended,n,events,delta,min_delta,max_delta,improved
+mi,Chol,LR-0.01,1254,34,0.000135999337,9.464468055e-05,0.0002261124634,0
+stroke,Chol,LR-0.01,1254,8,3.042493719e-05,1.010728358e-05,6.155269407e-05,0

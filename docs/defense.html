@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardioRisk · Памятка к защите</title>
+<style>
+@font-face{font-family:Golos;src:url(../web/fonts/cyrillic.woff2);font-weight:400 900;unicode-range:U+0400-052F}
+@font-face{font-family:Golos;src:url(../web/fonts/latin.woff2);font-weight:400 900;unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e6edf2;color:#142d40;font:14px/1.37 Golos,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:210mm;min-height:296mm;margin:18px auto;padding:10mm 13mm 7mm;background:white}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:2px solid #142d40;padding-bottom:10px}
+header b{font-size:21px;letter-spacing:-.7px;display:flex;align-items:center;gap:8px}
+header span,h2 span,footer{font-weight:600;letter-spacing:.7px;font-size:11.5px;text-transform:uppercase;color:#466076}
+h1,h2,h3,p{margin:0}
+h1{font-size:31px;line-height:1.13;letter-spacing:-1.05px;margin:19px 0 9px}
+.lead,p{color:#314e61}
+.lead{font-size:14.5px}
+h2{font-size:20px;letter-spacing:-.48px;line-height:1.25}
+h2 span{color:#1663a0;margin-right:10px;vertical-align:2px}
+section{margin-top:16px}
+.row{margin-bottom:6px}
+.row strong{font-size:13px;color:#186295;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.6px;margin:9px 0 10px;text-align:right}
+tr{border-bottom:1px solid #ccd9e1}
+td,th{padding:5px 7px;white-space:nowrap}
+th{font-size:12px;color:#38556c;background:#eef4f7;font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.mine{color:#a7353c}
+.str{color:#165e9a}
+.note{padding:12px 14px;background:#edf5fa;border-left:3px solid #176697;margin-top:12px}
+.note b,b{color:#142d40}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:19px;border-top:1px solid #cfdae2;padding-top:9px;margin-top:9px}
+h3{font-size:15px;letter-spacing:-.18px;margin:0 0 3px}
+.grid p{font-size:13.5px}
+footer{padding-top:9px;margin-top:15px;border-top:2px solid #142d40;font-size:10px}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{margin:0}}
+@media screen and (max-width:810px){main{width:100%;margin:0;padding:5vw;min-height:auto}.grid{grid-template-columns:1fr;gap:12px}.row,footer{flex-wrap:wrap;gap:4px}header span{font-size:10px;text-align:right}.scroll{overflow-x:auto}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b><svg width="28" height="24" viewBox="0 0 32 28" aria-hidden="true"><path fill="#f37869" d="M16 27C9 21 0 14 0 8A8 8 0 0 1 16 6A8 8 0 0 1 32 8C32 14 23 21 16 27Z"/><path d="M1 13H9L12 7L16 20L20 11L23 14H31" fill="none" stroke="#142d40" stroke-width="2" stroke-linejoin="round"/></svg>CardioRisk</b>
+<span>Памятка к защите &nbsp; / &nbsp; 01</span>
+</header>
+<h1>Что добавляют анализы крови к&nbsp;прогнозу сердечно-сосудистых событий?</h1>
+<p class="lead">Две регрессии, одни участники и одинаковая регуляризация. <b>Δ log loss</b> — новая ошибка минус исходная. <b>Минус означает улучшение.</b></p>
+
+<section>
+<div class="row"><h2><span>01</span>NHEFS · Основное исследование</h2><strong>11 349 человек &nbsp; / &nbsp; тест 2 838</strong></div>
+<p>США, 1971–1975 годы. Госпитализация с основным кодом за десять лет, включая повторные эпизоды. К осмотру добавляем холестерин, альбумин и гемоглобин. C = 0,1.</p>
+<div class="scroll"><table aria-label="Ошибка log loss в NHEFS">
+<thead><tr><th>Исход в тесте</th><th>Осмотр</th><th>+ три анализа</th><th>Δ log loss</th><th>95% интервал разности</th></tr></thead>
+<tbody><tr><td class="mine">Код инфаркта · 78</td><td>0,11455</td><td>0,11126</td><td><b>−0,00329</b></td><td>−0,00549 … −0,00093</td></tr>
+<tr><td class="str">Код инсульта · 56</td><td>0,08383</td><td>0,08384</td><td><b>+0,00001</b></td><td>−0,00118 … +0,00122</td></tr></tbody></table></div>
+<p><b>Инфаркт · log loss −2,87%.</b> Brier немного вырос, интервал разности включает ноль. Выигрыш по log loss сохранился в 78 из 78 исключений. По инсульту при C = 1 среди 604 выделенных есть 39 записей (6,46%), без кода 436 — 18 (2,98%).</p>
+</section>
+<section>
+<div class="row"><h2><span>02</span>ELIPS · Эксперимент с глюкозой</h2><strong>2 439 человек &nbsp; / &nbsp; тест 1 254</strong></div>
+<p>Четыре больницы Швейцарии, пациенты после острого коронарного синдрома. Учитываем события со следующего дня после выписки до 365-го дня исследования. К возрасту, полу, давлению, диабету, анамнезу и холестерину добавляем глюкозу натощак. C = 0,01.</p>
+<div class="scroll"><table aria-label="Ошибка log loss в ELIPS">
+<thead><tr><th>Исход в тесте</th><th>Без глюкозы</th><th>С глюкозой</th><th>Δ log loss</th><th>95% интервал разности</th></tr></thead>
+<tbody><tr><td class="mine">Инфаркт · 34</td><td>0,123799</td><td>0,123935</td><td><b>+0,000136</b></td><td>−0,000173 … +0,000398</td></tr>
+<tr><td class="str">Инсульт · 8</td><td>0,038826</td><td>0,038856</td><td><b>+0,000030</b></td><td>−0,000055 … +0,000096</td></tr></tbody></table></div>
+<div class="note"><b>Убедительного выигрыша от глюкозы не обнаружено.</b> Оба интервала включают ноль. Для расчёта взяли 2 000 парных бутстреп-выборок без переобучения.</div>
+</section>
+<section>
+<h2><span>03</span>Почему результат ELIPS требует осторожности</h2>
+<div class="grid">
+<div><h3>11 инсультов в обучении, 8 в тесте</h3><p>По 2–3 случая на блок. ROC-AUC полной модели на валидации 0,795, на тесте 0,511 (C = 0,1). На тесте log loss 0,04039, у константы 0,03912. Между фазами изменилась программа помощи.</p></div>
+<div><h3>Оба анализа у 858 из 1 254</h3><p>В подгруппе 20 инфарктов и 4 инсульта. Снижения ошибки нет. При исключении по одной больнице только из теста знак разности тот же. Обе проверки проведены после просмотра теста.</p></div>
+</div>
+<div class="grid">
+<div><h3>Один случай меняет картину</h3><p>95% интервал ROC-AUC равен 0,265–0,745. Если по очереди убрать один инсульт, получим 0,445–0,578. Второй диапазон показывает влияние отдельных записей.</p></div>
+<div><h3>Профиль А · 0,43% → 0,19%</h3><p>При отметке о перенесённом инсульте оценка падает. В обучении у 30 человек с таким анамнезом не было записей о новом инсульте. Защитный эффект из этого не следует.</p></div>
+</div>
+</section>
+<footer><span>15 · Метрики &nbsp; / &nbsp; 16 · Лес и регрессия &nbsp; / &nbsp; 17 · Один случай &nbsp; / &nbsp; 18 · Профиль А</span><span>Только для обучения</span></footer>
+</main>
+</body></html>

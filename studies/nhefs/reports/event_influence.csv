@@ -1,0 +1,3 @@
+endpoint,model,events,auc_min,auc_max
+mi,LR-0.1,78,0.7948381329,0.804936006
+stroke,LR-1,56,0.8141297954,0.8276779295

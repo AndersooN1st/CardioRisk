@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+studies/*/models/coefficients.js linguist-generated=true
+studies/*/web/evidence.js linguist-generated=true
+web/studies.js linguist-generated=true
+*.pptx binary
+*.pdf binary
